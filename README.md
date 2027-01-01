@@ -1,228 +1,244 @@
-> [!WARNING]
-> **🇹🇷 Önizleme sürümü: sihirbaz uyarıları hakkında**
-> CarryOS henüz önizleme (v1.0) aşamasında. Bu yüzden sihirbazda zaman zaman **yanlış alarm (false positive)** niteliğinde uyarılar çıkabiliyor. Her donanımda sorunsuz çalışacağı da henüz garanti değil. Emin olmadığın bir uyarı görürsen devam etmeden [Issues](https://github.com/carryos/carryos.github.io/issues) sayfasından uyarının metniyle birlikte bildir. Şüphe duyanlar ya da mevcut indirmeyi kullanmak istemeyenler imajı **[archive.org üzerinden](https://archive.org/download/carryos.img)** indirebilir.
->
-> **🇬🇧 Preview release: about wizard warnings**
-> CarryOS is still in preview (v1.0). Because of this, the wizard may sometimes show warnings that are **false positives**. Smooth operation on every piece of hardware isn't guaranteed yet either. If you see a warning you're unsure about, stop and report it with its exact text on the [Issues](https://github.com/carryos/carryos.github.io/issues) page. If you have doubts or prefer not to use the main download, you can get the image **[from archive.org](https://archive.org/download/carryos.img)**.
-
 <div align="center">
 
-<img src="assets/img/logo.png" alt="CarryOS" width="160">
-
-# CarryOS
-
-**Bilgisayarın, cebinde. · Your computer, in your pocket.**
+<img src="assets/img/readme-banner.png" alt="CarryOS" width="100%">
 
 Bir USB belleğe sığan, şifreli ev dizinli, Debian 13 tabanlı taşınabilir Linux.<br>
-A portable, encrypted Linux based on Debian 13 that fits on a USB stick.
+A portable Debian 13 based Linux with an encrypted home directory, on a USB stick.
 
-[**🌐 Web sitesi / Website**](https://carryos.github.io) ·
-[**⬇️ İndir / Download**](https://github.com/carryos/carryos.github.io/releases/latest) ·
-[**📝 Sürüm notları / Releases**](https://github.com/carryos/carryos.github.io/releases) ·
-[**🐞 Sorun bildir / Report an issue**](https://github.com/carryos/carryos.github.io/issues)
+![Sürüm](https://img.shields.io/badge/CarryOS-1.0%20preview-orange)
+![Writer](https://img.shields.io/badge/Writer-v1.2.0-blue)
+![Base](https://img.shields.io/badge/Debian-13-a81d33)
 
-![Durum](https://img.shields.io/badge/durum-önizleme%20v1.0-orange)
-![Taban](https://img.shields.io/badge/taban-Debian%2013-a81d33)
-![Masaüstü](https://img.shields.io/badge/masaüstü-MATE-87e64b)
-![Şifreleme](https://img.shields.io/badge/ev-LUKS2-blue)
+[Website](https://carryos.github.io/) · [Download](https://github.com/carryos/carryos.github.io/releases/latest) · [Releases](https://github.com/carryos/carryos.github.io/releases) · [Discussions](https://github.com/carryos/carryos.github.io/discussions) · [Issues](https://github.com/carryos/carryos.github.io/issues)
+
+[Türkçe](#türkçe) · [English](#english)
 
 </div>
 
----
+## CarryOS Writer
 
-🇹🇷 [Türkçe](#-türkçe) · 🇬🇧 [English](#-english)
+<p align="center">
+<img src="assets/img/writer-deck.gif" alt="CarryOS Writer in four steps: Start, USB drive, Write, Finish" width="560">
+</p>
 
----
+## Türkçe
 
-## 🇹🇷 Türkçe
+CarryOS’ta şifreli ev dizinin, masaüstün ve programların USB bellekle birlikte taşınır; ana bilgisayarın diskini kullanmaz.
 
-### CarryOS nedir?
+> [!WARNING]
+> CarryOS önizleme aşamasında. İlk açılış sihirbazı zaman zaman yanlış alarm verebilir ve her donanımda çalışacağı garanti değil. Emin olmadığın bir uyarı görürsen devam etme, metniyle birlikte [Issues](https://github.com/carryos/carryos.github.io/issues) sayfasından bildir.
 
-CarryOS, bir USB belleğe sığan taşınabilir bir Linux dağıtımıdır. Şifreli ev dizinin, masaüstün ve programların seninle gelir; hangi bilgisayarda açarsan orası senin bilgisayarın olur. Ana bilgisayarın diskini kullanmaz.
+### Neden CarryOS
 
-> ⚠️ **Önizleme sürümü.** CarryOS henüz erken aşamada. Kendi makinende denemeden her donanımda çalışacağını garanti edemeyiz.
+- Kendi masaüstünü, dosyalarını ve programlarını yanında taşırsın.
+- Bellek kaybolursa kilitli ev dizinindeki dosyalar şifren olmadan okunamaz.
+- Ana bilgisayara kurulum yapman gerekmez.
 
 ### Özellikler
 
-| | |
-|---|---|
-| 🔐 **Şifreli ev dizini** | Ev dizinin USB'de LUKS2 (argon2id) ile şifrelenir; sistem bölümleri şifreli değildir. |
-| 🧙 **Tek şifre, tek sihirbaz** | İlk açılışta kullanıcı adını ve şifreni seçersin. Aynı şifre hem hesabın olur hem şifreli depolamanı korur. |
-| 🐧 **Debian 13 tabanı** | Köklü ve kararlı bir temel. Binlerce paket `apt` ile bir komut uzağında. |
-| 🖥️ **MATE masaüstü** | Klasik düzeni ve düşük kaynak kullanımıyla bilinen, tanıdık bir masaüstü. |
-| 🎒 **Seninle taşınır** | Ayarların, belgelerin ve kurduğun programlar USB'de kalır. |
-| ⚙️ **UEFI ve eski BIOS** | GPT ile UEFI'li bilgisayarlar desteklenir. Eski BIOS desteği deneysel. |
-| 🌐 **Hafif tarayıcı** | NetSurf ile kutudan çıkar çıkmaz web. Daha kapsamlısı için `apt` ile kur. |
+- LUKS2 (argon2id) ile şifrelenen ev dizini; sistem bölümleri şifreli değildir.
+- İlk açılışta seçtiğin tek şifre hem hesabını hem şifreli depolamayı korur.
+- Debian 13 tabanı, MATE masaüstü ve NetSurf tarayıcı.
+- Ayarlar, belgeler ve kurulan programlar USB’de kalır.
 
 ### Kurulum
 
-> [!IMPORTANT]
-> **Alternatif indirme bağlantısı:** Sihirbazdan ya da diğer bileşenlerden şüphe duyanlar imajı **[archive.org üzerinden](https://archive.org/download/carryos.img)** de indirebilir. Oradaki dosya sıkıştırılmıştır (`carryos.img.gz`).
+En az 16 GB bellek gerekir (USB 3.0 önerilir). **Yazma işlemi bellekteki her şeyi siler.**
 
-1. **İmajı hazırla:** En kolayı, [Sürümler](https://github.com/carryos/carryos.github.io/releases/latest) sayfasındaki CarryOS Writer. Elle kurulum için [carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz) dosyasını indirip aç ve SHA-256 değerini [kurulum sayfasıyla](https://carryos.github.io/pages/tr/install.html) karşılaştır.
-2. **USB'ye yaz:** En az 16 GB bir bellek kullan (USB 3.0 önerilir). balenaEtcher, Rufus (DD modu) ya da `dd` ile yazabilirsin.
-3. **USB'den başlat:** Bilgisayarı açarken boot menüsünü aç (F12, F10, Esc; Mac'te Option) ve belleği seç.
-4. **Sihirbazı tamamla:** Kullanıcı adı ve şifreni seç. Şifreli depolaman hazırlanır, giriş ekranı gelir.
+1. [Releases](https://github.com/carryos/carryos.github.io/releases/latest) sayfasından CarryOS Writer’ı indir (Windows ve Linux).
+2. Belleği seçip yazdır. Writer geçici imaj dosyası oluşturmadan yazar, ardından geri okuyup doğrular.
+3. Bilgisayarı USB’den başlat (F12, F10, F9 veya Esc; Intel Mac’te Option).
+4. İlk açılış sihirbazında kullanıcı adını ve şifreni belirle.
 
-Linux / macOS'ta komut satırıyla:
+Uygulama henüz kod imzalı değil: Windows SmartScreen uyarırsa **Ek bilgi**, ardından **Yine de çalıştır** seç. macOS sürümü şimdilik duraklatıldı. İlk açılış sihirbazı sırasında belleği çıkarma ve bilgisayarı kapatma.
+
+Writer’daki anonim kullanım istatistikleri varsayılan olarak açıktır; ayrıntılar [gizlilik sayfasında](https://carryos.github.io/pages/tr/privacy.html).
+
+Elle kurulum için [carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz) dosyasını indir, SHA-256 değerini [kurulum sayfasıyla](https://carryos.github.io/pages/tr/install.html) karşılaştır ve balenaEtcher, Rufus (DD modu) ya da `dd` ile yaz:
+
+Açılmış `carryos.img` için beklenen SHA-256:
+
+```text
+a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873
+```
 
 ```bash
-# toplamı doğrula
+gunzip carryos.img.gz
 sha256sum carryos.img
-
-# belleğe yaz (sdX yerine kendi aygıtını yaz)
+# sdX yerine kendi USB aygıtını yaz (lsblk ile kontrol et)
 sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
-> 🛑 `/dev/sdX` yerine **kendi USB aygıtını** yaz (`lsblk` ile bak). `dd`, hedef aygıtın tamamını siler.
+### Güvenlik: neyi korur, neyi korumaz
+
+| Durum | Koruma |
+|---|---|
+| Bellek kayboldu veya çalındı (kilitli) | Ev dizinindeki dosyalar korunur |
+| Depo açıkken çalışan zararlı yazılım | Korunmaz |
+| Güvenilmeyen bilgisayarda donanım keylogger'ı | Korunmaz |
+| Şifrelenmemiş sistem bölümlerinin değiştirilmesi | Korunmaz |
+| Bozulan bellek | Korunmaz, yedek al |
+
+Özel dosyalarını ev dizininin dışında tutma.
+
+### Sorun giderme
+
+| Belirti | Denenecek |
+|---|---|
+| Açılış menüsü gelmiyor | Bilgisayarı tamamen kapat, açarken F12, F10, F9 veya Esc tuşuna bas |
+| Bellek açılmıyor | Secure Boot'u kapat, UEFI girişini seç, hub kullanmadan başka port dene |
+| Writer belleği listelemiyor | Belleği çıkarıp tak ya da başka port dene |
+| Doğrulama başarısız | Yeniden yazdır, olmazsa başka bellek dene |
+| Wi-Fi yok | Kablo ya da telefondan USB internet paylaşımı kullan |
+| Sistem yavaş | USB 3.0 bellek ve port kullan |
+
+Windows'ta BitLocker kullanıyorsan donanım yazılımı ayarlarını değiştirmeden önce kurtarma anahtarını hazır tut.
 
 ### Uyumluluk
 
-| | Durum |
+| Bileşen | Durum |
 |---|---|
-| Mimari | x86-64 (64 bit) |
-| UEFI (GPT) | ✅ Destekli |
-| BIOS (MBR) | 🧪 Deneysel |
-| Secure Boot | 🚧 Hazırlanıyor (shim · imzalı GRUB) |
-| Ağ | ✅ NetworkManager, Wi-Fi ve kablolu |
-| Bellek | En az 16 GB, USB 3.0 önerilir |
+| x86-64 (64 bit) | Destekleniyor |
+| UEFI (GPT) | Destekleniyor |
+| Eski BIOS (MBR) | Deneysel |
+| Secure Boot | Hazırlanıyor |
+| Ağ (NetworkManager, Wi-Fi ve kablolu) | Destekleniyor |
 
-### Sıkça sorulanlar
+### Sık sorulanlar
 
-<details>
-<summary><b>Bilgisayarımın diskine zarar verir mi?</b></summary>
+- **Bilgisayarımın diskine dokunur mu?** CarryOS ana diski kullanmaz; yine de yazarken doğru aygıtı seç.
+- **Şifremi unutursam?** Şifreli ev dizini açılamaz, önemli dosyalarını yedekle.
+- **Nasıl güncellerim?** `sudo apt update && sudo apt upgrade`
 
-CarryOS USB'den açılır ve sistemi USB'ye kurar; ana diski kullanmaz. Yine de belleğe yazarken doğru aygıtı seç: yazma işlemi hedef aygıtın tamamını siler.
-</details>
+Belgeler: [Kurulum](https://carryos.github.io/pages/tr/install.html) · [Rehber](https://carryos.github.io/pages/tr/guide.html) · [Şifreleme](https://carryos.github.io/pages/tr/encryption.html) · [Sorun giderme](https://carryos.github.io/pages/tr/troubleshooting.html) · [Sürüm notları](https://carryos.github.io/pages/tr/changelog.html) · [Gizlilik](https://carryos.github.io/pages/tr/privacy.html)
 
-<details>
-<summary><b>Şifremi unutursam ne olur?</b></summary>
+## English
 
-Şifreli ev dizini şifre olmadan açılamaz; şifrelemenin amacı bu. Önemli dosyalarını ayrıca yedekle.
-</details>
+With CarryOS, your encrypted home directory, desktop and programs travel on a USB stick, and the host computer’s disk is not used.
 
-<details>
-<summary><b>Programları nasıl güncellerim ya da kurarım?</b></summary>
+> [!WARNING]
+> CarryOS is a preview release. The first-boot wizard may sometimes show false positives, and it is not guaranteed to work on all hardware. If you see a warning you are unsure about, stop and report its exact text under [Issues](https://github.com/carryos/carryos.github.io/issues).
 
-Debian tabanlı olduğu için terminalde `sudo apt update && sudo apt upgrade` yeterli. Yeni programlar için `sudo apt install <paket>`.
-</details>
+### Why CarryOS
 
-### Sorun bildirme ve katkı
-
-Bir hata mı buldun ya da önerin mi var? [Issues](https://github.com/carryos/carryos.github.io/issues) sayfasından bildirebilirsin. Hangi bilgisayar modelinde denediğini ve ne olduğunu yazman çok yardımcı olur.
-
----
-
-## 🇬🇧 English
-
-### What is CarryOS?
-
-CarryOS is a portable Linux distribution that fits on a USB stick. Your encrypted home directory, your desktop and your programs travel with you: plug it into any computer and it becomes *your* computer. It does not use the host machine's disk.
-
-> ⚠️ **Preview release.** CarryOS is in an early stage. We can't guarantee it works on every piece of hardware until you try it on yours.
+- Your own desktop, files and programs go where you go.
+- If you lose the stick, files in the locked home directory cannot be read without your password.
+- Nothing needs to be installed on the host computer.
 
 ### Features
 
-| | |
-|---|---|
-| 🔐 **Encrypted home** | Your home folder is encrypted on the USB with LUKS2 (argon2id); system partitions are not. |
-| 🧙 **One password, one wizard** | On first boot you pick a username and password. The same password becomes your account login and protects your encrypted storage. |
-| 🐧 **Debian 13 base** | A rock-solid foundation. Thousands of packages are one `apt` command away. |
-| 🖥️ **MATE desktop** | A familiar desktop known for its classic layout and low resource use. |
-| 🎒 **Goes with you** | Your settings, documents and installed programs stay on the USB. |
-| ⚙️ **UEFI and legacy BIOS** | UEFI computers with GPT are supported. Legacy BIOS support is experimental. |
-| 🌐 **Light browser** | Web out of the box with NetSurf. Want a fuller browser? Install it with `apt`. |
+- Home directory encrypted with LUKS2 (argon2id); system partitions are not encrypted.
+- One password, chosen on first boot, for both your account and the encrypted storage.
+- Debian 13 base, MATE desktop and the NetSurf browser.
+- Settings, documents and installed programs stay on the stick.
 
 ### Installation
 
-> [!IMPORTANT]
-> **Alternative download link:** If you have doubts about the wizard or other components, you can also download the image **[from archive.org](https://archive.org/download/carryos.img)**. The file there is compressed (`carryos.img.gz`).
+You need a stick of at least 16 GB (USB 3.0 recommended). **Writing erases everything on it.**
 
-1. **Get the image:** the easiest way is CarryOS Writer from [Releases](https://github.com/carryos/carryos.github.io/releases/latest). To do it by hand, download and unpack [carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz), then compare its SHA-256 with the [install page](https://carryos.github.io/pages/install.html).
-2. **Write it to a USB stick:** use at least 16 GB (USB 3.0 recommended). balenaEtcher, Rufus (DD mode) or `dd` all work.
-3. **Boot from USB:** open the boot menu when powering on (F12, F10, Esc; Option on a Mac) and pick the stick.
-4. **Finish the wizard:** choose a username and password. Your encrypted storage is set up and the login screen appears.
+1. Download CarryOS Writer for Windows or Linux from [Releases](https://github.com/carryos/carryos.github.io/releases/latest).
+2. Select the stick and write it. Writer creates no temporary image file, then reads the stick back to verify it.
+3. Boot from USB (F12, F10, F9 or Esc; Option on an Intel Mac).
+4. Choose a username and password in the first-boot wizard.
 
-On Linux / macOS from the command line:
+The app is not code-signed yet: if Windows SmartScreen warns you, choose **More info**, then **Run anyway**. The macOS build is paused. Do not unplug or power off during the first-boot wizard.
+
+Anonymous usage statistics in Writer are on by default; see the [privacy page](https://carryos.github.io/pages/privacy.html).
+
+To install by hand, download [carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz), compare its SHA-256 with the [install page](https://carryos.github.io/pages/install.html), and write it with balenaEtcher, Rufus (DD mode) or `dd`:
+
+Expected SHA-256 of the unpacked `carryos.img`:
+
+```text
+a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873
+```
 
 ```bash
-# verify the checksum
+gunzip carryos.img.gz
 sha256sum carryos.img
-
-# write to the stick (replace sdX with your own device)
+# replace sdX with your USB device (check with lsblk)
 sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
-> 🛑 Replace `/dev/sdX` with **your own USB device** (check with `lsblk`). `dd` erases the entire target device.
+### Security: what is and is not protected
+
+| Situation | Protection |
+|---|---|
+| Stick lost or stolen while locked | Home directory files are protected |
+| Malware running while storage is unlocked | Not protected |
+| Hardware keylogger on an untrusted computer | Not protected |
+| Tampering with unencrypted system partitions | Not protected |
+| Broken stick | Not protected, keep backups |
+
+Do not keep private files outside your home directory.
+
+### Troubleshooting
+
+| Symptom | Try |
+|---|---|
+| Boot menu does not open | Power off fully, then tap F12, F10, F9 or Esc while starting |
+| Stick does not boot | Turn off Secure Boot, pick the UEFI entry, try another port without a hub |
+| Writer does not list the stick | Reconnect it or try another port |
+| Verification fails | Write again, then try another stick |
+| No Wi-Fi | Use a cable or phone USB tethering |
+| System feels slow | Use a USB 3.0 stick and port |
+
+If Windows uses BitLocker, have your recovery key ready before changing firmware settings.
 
 ### Compatibility
 
-| | Status |
+| Component | Status |
 |---|---|
-| Architecture | x86-64 (64-bit) |
-| UEFI (GPT) | ✅ Supported |
-| BIOS (MBR) | 🧪 Experimental |
-| Secure Boot | 🚧 In progress (shim · signed GRUB) |
-| Network | ✅ NetworkManager, Wi-Fi and wired |
-| Storage | At least 16 GB, USB 3.0 recommended |
+| x86-64 (64-bit) | Supported |
+| UEFI (GPT) | Supported |
+| Legacy BIOS (MBR) | Experimental |
+| Secure Boot | In progress |
+| Network (NetworkManager, Wi-Fi and wired) | Supported |
 
 ### FAQ
 
-<details>
-<summary><b>Will it harm my computer's disk?</b></summary>
+- **Does it touch my computer’s disk?** CarryOS does not use it; still, pick the right device when writing.
+- **What if I forget my password?** The encrypted home cannot be opened, so keep backups.
+- **How do I update it?** `sudo apt update && sudo apt upgrade`
 
-CarryOS boots from USB and installs onto the USB; it doesn't touch the main disk. Still, pick the right device when writing the image: writing erases the whole target device.
-</details>
+Documentation: [Install](https://carryos.github.io/pages/install.html) · [Guide](https://carryos.github.io/pages/guide.html) · [Encryption](https://carryos.github.io/pages/encryption.html) · [Troubleshooting](https://carryos.github.io/pages/troubleshooting.html) · [Changelog](https://carryos.github.io/pages/changelog.html) · [Privacy](https://carryos.github.io/pages/privacy.html)
 
-<details>
-<summary><b>What if I forget my password?</b></summary>
+## For AI Agents & Developers
 
-The encrypted home can't be opened without the password; that's the point of encryption. Keep separate backups of important files.
-</details>
+Plain-text and JSON copies of the docs and source, ready for AI agents and LLM tools:
 
-<details>
-<summary><b>How do I update or install software?</b></summary>
+- [llms.txt](https://carryos.github.io/llms.txt)
+- [llms-full.txt](https://carryos.github.io/llms/llms-full.txt)
+- [llms-tr.txt](https://carryos.github.io/llms/llms-tr.txt)
+- [llms-de.txt](https://carryos.github.io/llms/llms-de.txt)
+- [llms-es.txt](https://carryos.github.io/llms/llms-es.txt)
+- [llms-source.txt](https://carryos.github.io/llms/llms-source.txt)
+- [llms-index.json](https://carryos.github.io/llms/llms-index.json)
 
-It's Debian-based, so `sudo apt update && sudo apt upgrade` is enough. Install new programs with `sudo apt install <package>`.
-</details>
+These are static snapshots: update them when pages or source files change.
 
-### Reporting issues & contributing
+## Contributing / Katkı
 
-Found a bug or have a suggestion? Open an [issue](https://github.com/carryos/carryos.github.io/issues). Please include which computer model you tried it on and what happened.
+Hata bildirirken CarryOS sürümünü, bilgisayar modelini, adımları ve ekrandaki mesajı yaz. Değişiklik için depoyu forkla, ayrı bir dal aç ve pull request gönder.<br>
+When reporting a bug, include the CarryOS version, computer model, steps and the exact message. For changes, fork the repository, create a branch and open a pull request.
 
----
+[CONTRIBUTING](.github/CONTRIBUTING.md) · [Code of Conduct](.github/CODE_OF_CONDUCT.md) · [Security](.github/SECURITY.md)
 
-## 🌐 Web sitesi / The website
+## Repository / Depo
 
-Bu depo [carryos.github.io](https://carryos.github.io) sitesinin de kaynağıdır (HTML, CSS, JS; derleme adımı yok). Site EN, TR, DE ve ES dillerindedir; [GoatCounter](https://www.goatcounter.com) ve Google AdSense kullanır.<br>
-This repository is also the source of the website (plain HTML, CSS, JS; no build step), in EN, TR, DE and ES. It uses GoatCounter and Google AdSense.
+This repository also holds the source of the website (plain HTML, CSS and JS, no build step; EN, TR, DE, ES). The site uses GoatCounter and Google AdSense.<br>
+Bu depo web sitesinin de kaynağıdır.
 
-```
-index.html            sayfanın tamamı / the whole page
-404.html              bulunamadı sayfası / not-found page
-site.webmanifest      uygulama bilgisi / app manifest
-assets/css/style.css  tüm tasarım / all styling (colors in :root)
-assets/js/config.js   bağlantılar ve sürüm bilgisi / links and version info
-assets/js/i18n.js     İngilizce çeviriler / English translations
-assets/js/main.js     animasyonlar, dil, etkileşimler / animations, language, interactions
-pages/                alt sayfalar (4 dil) / subpages (4 languages)
-assets/img/           logo, simgeler, görseller / logos, icons, images
-assets/fonts/         Inter + Lora (yerel / self-hosted)
+```text
+index.html    home page
+pages/        subpages in four languages
+assets/       styles, scripts, images, fonts
+writer/       CarryOS Writer source
 ```
 
-Yerelde önizleme / Local preview:
+Local preview: `python3 -m http.server 8000`
 
-```bash
-python3 -m http.server 8000
-# http://localhost:8000
-```
+## License / Lisans
 
-- **Metin / Text:** `index.html`, `assets/js/i18n.js`, `pages/`
-- **Sürüm, boyut, SHA-256 / Version, size, SHA-256:** `assets/js/config.js`
-
-## 📄 Lisans notları / License notes
-
-Logolar ve yazı logosu proje sahibine aittir. Yazı tipleri (Inter, Lora) SIL OFL 1.1 lisanslıdır, bkz. [`assets/fonts/`](assets/fonts/).<br>
-The logos and wordmark belong to the project owner. The fonts (Inter, Lora) are licensed under SIL OFL 1.1, see [`assets/fonts/`](assets/fonts/).
-
-**Changelog:** [EN](https://carryos.github.io/pages/changelog.html) · [TR](https://carryos.github.io/pages/tr/changelog.html) · [DE](https://carryos.github.io/pages/de/changelog.html) · [ES](https://carryos.github.io/pages/es/changelog.html) · [Discussions](https://github.com/carryos/carryos.github.io/discussions)
+See [LICENSE](LICENSE). The logos belong to the project owner; the fonts (Inter, Lora) are licensed under SIL OFL 1.1.<br>
+Logolar proje sahibine aittir; yazı tipleri SIL OFL 1.1 lisanslıdır.
