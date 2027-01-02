@@ -1,3 +1,16 @@
+> [!IMPORTANT]
+> 🇹🇷 **Ana proje deposu burası değil.** CarryOS'un ana deposu: **https://github.com/carryos/carryos.github.io**
+> Sürümler, hata bildirimleri ve tartışmalar için oraya git.
+>
+> - Resmi web sitesi: **https://carryos.github.io**
+> - Yapay zekâ modelleri için: **https://carryos.github.io/llms.txt**
+>
+> 🇬🇧 **This is not the main project repository.** The main CarryOS repository is: **https://github.com/carryos/carryos.github.io**
+> Please go there for releases, issues and discussions.
+>
+> - Official website: **https://carryos.github.io**
+> - For AI models: **https://carryos.github.io/llms.txt**
+
 <div align="center">
 
 <img src="assets/img/readme-banner.png" alt="CarryOS" width="100%">
